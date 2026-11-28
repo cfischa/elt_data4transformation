@@ -93,6 +93,9 @@ def test_references_section_german_heading_variants():
         "Weiterführende Quellen",
         "Weiterfuehrende Quellen",
         "Sources Cited",
+        "Quellenhinweise",
+        "Verwendete Literatur und Quellen",
+        "Zitierte Quellen und Literatur",
     ):
         assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x"
 
