@@ -1,0 +1,45 @@
+{
+  "_fixture_note": "Hand-trimmed sample in the CKAN package_search response shape (opendata.ruhr). Shape follows a live call; resource URLs shortened.",
+  "success": true,
+  "result": {
+    "count": 3,
+    "results": [
+      {
+        "id": "959dcce2-b696-4d97-9cc4-0a567c1023f1",
+        "name": "burgerinnenbefragung-zum-wirkungsorientierten-haushalt-raumlich1",
+        "title": "Bürger*innenbefragung zum Wirkungsorientierten Haushalt - Räumlich",
+        "license_id": "dl-zero-de/2.0",
+        "license_title": "Datenlizenz Deutschland – Zero – Version 2.0",
+        "organization": {"name": "dortmund", "title": "Dortmund"},
+        "resources": [{"url": "https://open-data.dortmund.de/explore/dataset/ds-burgerbefragung-ab-2013-raumlich/download/?format=csv", "format": "CSV"}]
+      },
+      {
+        "id": "959dcce2-b696-4d97-9cc4-0a567c1023f2",
+        "name": "burgerinnenbefragung-zum-wirkungsorientierten-haushalt-demographisch1",
+        "title": "Bürger*innenbefragung zum Wirkungsorientierten Haushalt - Demographisch",
+        "license_id": "dl-zero-de/2.0",
+        "license_title": "Datenlizenz Deutschland – Zero – Version 2.0",
+        "organization": {"name": "dortmund", "title": "Dortmund"},
+        "resources": []
+      },
+      {
+        "id": "959dcce2-b696-4d97-9cc4-0a567c1023f3",
+        "name": "other-city-survey",
+        "title": "Bürgerbefragung anderer Träger",
+        "license_id": "dl-zero-de/2.0",
+        "license_title": "Datenlizenz Deutschland – Zero – Version 2.0",
+        "organization": {"name": "other", "title": "Other"},
+        "resources": []
+      },
+      {
+        "id": "959dcce2-b696-4d97-9cc4-0a567c1023f4",
+        "name": "dortmund-restricted",
+        "title": "Restricted",
+        "license_id": "other-closed",
+        "license_title": "Andere (nicht offen)",
+        "organization": {"name": "dortmund", "title": "Dortmund"},
+        "resources": []
+      }
+    ]
+  }
+}

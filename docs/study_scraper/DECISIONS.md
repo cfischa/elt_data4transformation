@@ -1468,3 +1468,6 @@ project URL + service-role key (placed in `.env`, not committed), or
 
 ## leipzig_kbu: subclass of GovDataSource with licence allowlist (#232)
 Leipzig's portal is plain CKAN, so `LeipzigKBUSource` subclasses `GovDataSource` (overriding only source_id, dataset URL base, fetch_source label) instead of duplicating the pager/parser. Datasets whose `license_id` is not on an open-licence allowlist are skipped with a warning (the "check the licence on each dataset" criterion). Only the resource listing is landed; respondent-level CSVs are never downloaded. Dresden is deferred (licence unchecked).
+
+## dortmund_bb: second CKAN subclass, organisation + licence gates (#260)
+`DortmundBBSource` mirrors `leipzig_kbu` (subclass of `GovDataSource`, listing only, no resource download) pointed at opendata.ruhr. opendata.ruhr is a multi-city portal and spells DL-DE Zero 2.0 as `dl-zero-de/2.0`, so besides the licence allowlist (extended with that spelling) records must belong to the `dortmund` organisation. On-topic check: the datasets are the annual Bürger*innenbefragung zum wirkungsorientierten Haushalt 2013–2020 (municipal budget priorities). Row-level data is not ingested.

@@ -124,7 +124,7 @@ def migrate() -> None:
         typer.echo(f"applied {len(applied)} migration(s): {applied}")
 
 
-LAKE_SOURCES = ("dawum", "gesis", "eurobarometer", "eurostat", "govdata", "bmas", "leipzig_kbu")
+LAKE_SOURCES = ("dawum", "gesis", "eurobarometer", "eurostat", "govdata", "bmas", "leipzig_kbu", "dortmund_bb")
 RUN_SOURCES = ("ssoar", "econstor", "openalex", "bundestag_dip", "core")
 
 
@@ -697,6 +697,10 @@ def ingest(
         from study_scraper.sources.leipzig_kbu import LeipzigKBUSource
 
         src = LeipzigKBUSource(from_file=from_file)
+    elif source == "dortmund_bb":
+        from study_scraper.sources.dortmund_bb import DortmundBBSource
+
+        src = DortmundBBSource(from_file=from_file)
     else:
         raise typer.BadParameter(
             f"unknown lake source {source!r}; "
