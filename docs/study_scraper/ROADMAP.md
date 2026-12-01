@@ -12,6 +12,14 @@ installs/curation · **[done]** shipped.
 
 ## P1 — do these first (high value, clearly scoped, [now])
 
+Updated 2026-11-30: Studies **13,351** (2,157 with quantitative data, +339 vs 11-23).
+Source coverage still 7/8 (#65; `core`, `econstor`, `eurobarometer`, `govdata`,
+`leipzig_kbu` never run; `bmas` 90 days stale, #189). Attribution: 165 / 34,404
+claims (0.5%); last yield 2/40, backlog 427 (#196, #246). No maintainer reply
+since 09-28; defaults govern. Scouting (municipal Bürgerumfragen): **new
+candidate** — Dortmund Bürger*innenbefragung on opendata.ruhr (CSV, DL-Zero 2.0);
+filed as a low-priority `agent:task`, check first that files are on-topic.
+
 Updated 2026-11-23: Studies **13,012** (2,093 with quantitative data, +623 vs 11-16).
 Source coverage still 7/8 (#65; `core`, `econstor`, `eurobarometer`, `govdata`,
 `leipzig_kbu` never run; #189). Attribution: 163 / 33,454 claims (0.5%); last
