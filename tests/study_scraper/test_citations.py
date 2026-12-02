@@ -1,4 +1,9 @@
-from study_scraper.citations import extract_dois, extract_urls, references_section
+from study_scraper.citations import (
+    citation_candidates,
+    extract_dois,
+    extract_urls,
+    references_section,
+)
 
 
 def test_extract_dois_normalizes_and_dedups():
@@ -105,3 +110,9 @@ def test_references_section_german_heading_variants():
 
 def test_references_section_ignores_heading_inside_sentence():
     assert references_section("Siehe Referenzen im Anhang\nmehr") == ""
+
+
+def test_citation_candidates_no_duplicate_for_www_doi_resolver():
+    text = "Literatur\nhttps://www.doi.org/10.7777/q und https://a.de/x"
+    assert citation_candidates(text) == ["https://doi.org/10.7777/q", "https://a.de/x"]
+    assert extract_urls("https://www.doi.org/10.7777/q") == []

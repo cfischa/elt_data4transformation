@@ -31,7 +31,7 @@ def extract_urls(text: str) -> List[str]:
     seen: dict = {}
     for m in _URL_RE.finditer(text or ""):
         url = _clean(m.group(0))
-        if re.match(r"https?://(dx\.)?doi\.org/", url, re.IGNORECASE):
+        if re.match(r"https?://(?:dx\.|www\.)?doi\.org/", url, re.IGNORECASE):
             continue  # already covered by extract_dois
         seen.setdefault(url, None)
     return list(seen)
