@@ -124,3 +124,15 @@ def test_trailing_exclamation_question_ellipsis_stripped():
         "https://a.de/x",
         "https://b.de/y",
     ]
+
+
+def test_balanced_parentheses_kept_in_doi_and_url():
+    text = "see 10.1016/S0140-6736(20)30183-5 and https://en.wikipedia.org/wiki/Foo_(bar)."
+    assert extract_dois(text) == ["10.1016/s0140-6736(20)30183-5"]
+    assert extract_urls(text) == ["https://en.wikipedia.org/wiki/Foo_(bar)"]
+
+
+def test_enclosing_parenthesis_stripped():
+    text = "(doi: 10.1000/abc123). (https://example.org/x)."
+    assert extract_dois(text) == ["10.1000/abc123"]
+    assert extract_urls(text) == ["https://example.org/x"]

@@ -7,13 +7,21 @@ from __future__ import annotations
 import re
 from typing import List
 
-_DOI_RE = re.compile(r"\b(10\.\d{4,9}/[^\s<>\"'\]\)]+)", re.IGNORECASE)
-_URL_RE = re.compile(r"https?://[^\s<>\"'\]\)]+", re.IGNORECASE)
+_DOI_RE = re.compile(r"\b(10\.\d{4,9}/[^\s<>\"'\]]+)", re.IGNORECASE)
+_URL_RE = re.compile(r"https?://[^\s<>\"'\]]+", re.IGNORECASE)
 _TRAIL = ".,;:!?…"
 
 
 def _clean(token: str) -> str:
-    return token.rstrip(_TRAIL)
+    """Strip trailing punctuation and unbalanced closing parentheses.
+
+    Balanced parentheses stay (``10.1016/S0140-6736(20)30183-5``); a ``)``
+    closing an enclosing "(doi: ...)" is dropped.
+    """
+    token = token.rstrip(_TRAIL)
+    while token.endswith(")") and token.count(")") > token.count("("):
+        token = token[:-1].rstrip(_TRAIL)
+    return token
 
 
 def extract_dois(text: str) -> List[str]:
