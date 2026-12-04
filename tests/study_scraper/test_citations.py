@@ -116,3 +116,11 @@ def test_citation_candidates_no_duplicate_for_www_doi_resolver():
     text = "Literatur\nhttps://www.doi.org/10.7777/q und https://a.de/x"
     assert citation_candidates(text) == ["https://doi.org/10.7777/q", "https://a.de/x"]
     assert extract_urls("https://www.doi.org/10.7777/q") == []
+
+
+def test_trailing_exclamation_question_ellipsis_stripped():
+    assert extract_dois("doi:10.1234/abc!") == ["10.1234/abc"]
+    assert extract_urls("Siehe https://a.de/x? und https://b.de/y…") == [
+        "https://a.de/x",
+        "https://b.de/y",
+    ]

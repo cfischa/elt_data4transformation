@@ -9,7 +9,7 @@ from typing import List
 
 _DOI_RE = re.compile(r"\b(10\.\d{4,9}/[^\s<>\"'\]\)]+)", re.IGNORECASE)
 _URL_RE = re.compile(r"https?://[^\s<>\"'\]\)]+", re.IGNORECASE)
-_TRAIL = ".,;:"
+_TRAIL = ".,;:!?…"
 
 
 def _clean(token: str) -> str:
