@@ -136,3 +136,14 @@ def test_enclosing_parenthesis_stripped():
     text = "(doi: 10.1000/abc123). (https://example.org/x)."
     assert extract_dois(text) == ["10.1000/abc123"]
     assert extract_urls(text) == ["https://example.org/x"]
+
+
+def test_closing_typographic_quotes_and_braces_excluded():
+    text = "„10.1234/abc“ «10.1234/def» 10.1234/ghi} ’10.1234/jkl’"
+    assert extract_dois(text) == [
+        "10.1234/abc", "10.1234/def", "10.1234/ghi", "10.1234/jkl"
+    ]
+    text = "„https://a.de/x“ «https://b.de/y» https://c.de/z}"
+    assert extract_urls(text) == [
+        "https://a.de/x", "https://b.de/y", "https://c.de/z"
+    ]
