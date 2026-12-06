@@ -24,6 +24,12 @@ def _clean(token: str) -> str:
     return token
 
 
+def _normalize_origin(url: str) -> str:
+    """Lower-case scheme and host (case-insensitive); the path is left as is."""
+    m = re.match(r"(https?://)([^/?#]*)", url, re.IGNORECASE)
+    return m.group(1).lower() + m.group(2).lower() + url[m.end():] if m else url
+
+
 def extract_dois(text: str) -> List[str]:
     """Return unique lower-cased DOIs in order of first appearance."""
     seen: dict = {}
@@ -41,7 +47,7 @@ def extract_urls(text: str) -> List[str]:
         url = _clean(m.group(0))
         if re.match(r"https?://(?:dx\.|www\.)?doi\.org/", url, re.IGNORECASE):
             continue  # already covered by extract_dois
-        seen.setdefault(url, None)
+        seen.setdefault(_normalize_origin(url), None)
     return list(seen)
 
 

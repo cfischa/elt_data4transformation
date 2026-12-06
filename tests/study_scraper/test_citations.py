@@ -147,3 +147,11 @@ def test_closing_typographic_quotes_and_braces_excluded():
     assert extract_urls(text) == [
         "https://a.de/x", "https://b.de/y", "https://c.de/z"
     ]
+
+
+def test_extract_urls_dedups_case_insensitive_scheme_and_host():
+    text = "HTTPS://Example.ORG/Path/A und https://example.org/Path/A sowie https://example.org/path/a"
+    assert extract_urls(text) == [
+        "https://example.org/Path/A",
+        "https://example.org/path/a",
+    ]
