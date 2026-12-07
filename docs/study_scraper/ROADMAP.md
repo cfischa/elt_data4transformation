@@ -12,6 +12,15 @@ installs/curation · **[done]** shipped.
 
 ## P1 — do these first (high value, clearly scoped, [now])
 
+Updated 2026-12-07: Studies **13,618** (2,217 with quantitative data, +267 vs 11-30).
+Source coverage still 7/8 (#65; `core`, `econstor`, `eurobarometer`, `govdata`,
+`leipzig_kbu`, `dortmund_bb` never run; `bmas` stale, #189). Attribution: 180 /
+40,058 claims (0.4%); last yield 4/40, backlog 409 (#196, #246). No maintainer
+reply since 07-04; defaults govern. Scouting (municipal/regional
+Bevölkerungsbefragungen): nothing buildable — Swiss data out of scope, BBSR
+LebensRäume and ALLBUS registration-gated. 16th round without a new free
+opinion source; scouting drops to every 4th run until #50 lands.
+
 Updated 2026-11-30: Studies **13,351** (2,157 with quantitative data, +339 vs 11-23).
 Source coverage still 7/8 (#65; `core`, `econstor`, `eurobarometer`, `govdata`,
 `leipzig_kbu` never run; `bmas` 90 days stale, #189). Attribution: 165 / 34,404
