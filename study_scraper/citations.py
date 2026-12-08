@@ -25,9 +25,17 @@ def _clean(token: str) -> str:
 
 
 def _normalize_origin(url: str) -> str:
-    """Lower-case scheme and host (case-insensitive); the path is left as is."""
+    """Lower-case scheme and host (case-insensitive); the path is left as is.
+
+    A bare-host URL with a lone trailing ``/`` equals the one without it.
+    """
     m = re.match(r"(https?://)([^/?#]*)", url, re.IGNORECASE)
-    return m.group(1).lower() + m.group(2).lower() + url[m.end():] if m else url
+    if not m:
+        return url
+    rest = url[m.end():]
+    if rest == "/":
+        rest = ""
+    return m.group(1).lower() + m.group(2).lower() + rest
 
 
 def extract_dois(text: str) -> List[str]:
