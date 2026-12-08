@@ -155,3 +155,8 @@ def test_extract_urls_dedups_case_insensitive_scheme_and_host():
         "https://example.org/Path/A",
         "https://example.org/path/a",
     ]
+
+
+def test_extract_urls_dedups_bare_host_trailing_slash():
+    text = "https://example.org/ und https://Example.org sowie https://example.org/a/"
+    assert extract_urls(text) == ["https://example.org", "https://example.org/a/"]
