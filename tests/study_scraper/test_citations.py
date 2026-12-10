@@ -162,3 +162,9 @@ def test_extract_urls_dedups_case_insensitive_scheme_and_host():
 def test_extract_urls_dedups_bare_host_trailing_slash():
     text = "https://example.org/ und https://Example.org sowie https://example.org/a/"
     assert extract_urls(text) == ["https://example.org", "https://example.org/a/"]
+
+
+def test_invisible_chars_stripped_from_mined_dois_and_urls():
+    text = "10.1000/xy­z and https://ex.org/a​b."
+    assert extract_dois(text) == ["10.1000/xyz"]
+    assert extract_urls(text) == ["https://ex.org/ab"]

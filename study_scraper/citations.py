@@ -10,6 +10,8 @@ from typing import List
 _DOI_RE = re.compile(r"\b(10\.\d{4,9}/[^\s<>\"'\]}“”„‘’«»]+)", re.IGNORECASE)
 _URL_RE = re.compile(r"https?://[^\s<>\"'\]}“”„‘’«»]+", re.IGNORECASE)
 _TRAIL = ".,;:!?…"
+# Soft hyphens / zero-width chars are invisible PDF-extraction artefacts.
+_INVISIBLE_RE = re.compile("[\u00ad\u200b\u200c\u200d\u2060\ufeff]")
 
 
 def _clean(token: str) -> str:
@@ -41,7 +43,7 @@ def _normalize_origin(url: str) -> str:
 def extract_dois(text: str) -> List[str]:
     """Return unique lower-cased DOIs in order of first appearance."""
     seen: dict = {}
-    for m in _DOI_RE.finditer(text or ""):
+    for m in _DOI_RE.finditer(_INVISIBLE_RE.sub("", text or "")):
         doi = _clean(m.group(1)).lower()
         if doi:
             seen.setdefault(doi, None)
@@ -51,7 +53,7 @@ def extract_dois(text: str) -> List[str]:
 def extract_urls(text: str) -> List[str]:
     """Return unique non-DOI-resolver http(s) URLs in order of appearance."""
     seen: dict = {}
-    for m in _URL_RE.finditer(text or ""):
+    for m in _URL_RE.finditer(_INVISIBLE_RE.sub("", text or "")):
         url = _clean(m.group(0))
         if re.match(r"https?://(?:dx\.|www\.)?doi\.org/", url, re.IGNORECASE):
             continue  # already covered by extract_dois
