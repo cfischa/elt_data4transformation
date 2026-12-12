@@ -173,3 +173,11 @@ def test_invisible_chars_stripped_from_mined_dois_and_urls():
 def test_extract_dois_decodes_percent_encoded_slash():
     text = "See https://doi.org/10.1007%2Fs11205-020-02299-1 and 10.1000%2fabc."
     assert extract_dois(text) == ["10.1007/s11205-020-02299-1", "10.1000/abc"]
+
+
+def test_extract_urls_picks_up_schemeless_www_links():
+    text = "Siehe www.destatis.de/studie, https://www.destatis.de/studie und mail a@www.x.de."
+    assert extract_urls(text) == [
+        "https://www.destatis.de/studie",
+    ]
+    assert extract_urls("(www.bmas.de).") == ["https://www.bmas.de"]

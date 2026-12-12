@@ -8,7 +8,7 @@ import re
 from typing import List
 
 _DOI_RE = re.compile(r"\b(10\.\d{4,9}/[^\s<>\"'\]}“”„‘’«»]+)", re.IGNORECASE)
-_URL_RE = re.compile(r"https?://[^\s<>\"'\]}“”„‘’«»]+", re.IGNORECASE)
+_URL_RE = re.compile(r"(?:https?://|(?<![\w./@-])www\.)[^\s<>\"'\]}“”„‘’«»]+", re.IGNORECASE)
 _TRAIL = ".,;:!?…"
 # Soft hyphens / zero-width chars are invisible PDF-extraction artefacts.
 _INVISIBLE_RE = re.compile("[\u00ad\u200b\u200c\u200d\u2060\ufeff]")
@@ -62,6 +62,10 @@ def extract_urls(text: str) -> List[str]:
     seen: dict = {}
     for m in _URL_RE.finditer(_INVISIBLE_RE.sub("", text or "")):
         url = _clean(m.group(0))
+        if url.lower().startswith("www."):
+            if "." not in url[4:]:
+                continue  # "www." + no domain: not a URL
+            url = "https://" + url  # scheme-less link, common in PDF refs
         if re.match(r"https?://(?:dx\.|www\.)?doi\.org/", url, re.IGNORECASE):
             continue  # already covered by extract_dois
         seen.setdefault(_normalize_origin(url), None)
