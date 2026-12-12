@@ -12,6 +12,13 @@ _URL_RE = re.compile(r"https?://[^\s<>\"'\]}“”„‘’«»]+", re.IGNORECAS
 _TRAIL = ".,;:!?…"
 # Soft hyphens / zero-width chars are invisible PDF-extraction artefacts.
 _INVISIBLE_RE = re.compile("[\u00ad\u200b\u200c\u200d\u2060\ufeff]")
+# ``10.1007%2Fs123`` (DOI inside a percent-encoded link) -> ``10.1007/s123``.
+_ENCODED_SLASH_RE = re.compile(r"\b(10\.\d{4,9})%2F", re.IGNORECASE)
+
+
+def _prep(text: str) -> str:
+    """Drop invisible chars and decode the slash after a DOI prefix."""
+    return _ENCODED_SLASH_RE.sub(r"\1/", _INVISIBLE_RE.sub("", text or ""))
 
 
 def _clean(token: str) -> str:
@@ -43,7 +50,7 @@ def _normalize_origin(url: str) -> str:
 def extract_dois(text: str) -> List[str]:
     """Return unique lower-cased DOIs in order of first appearance."""
     seen: dict = {}
-    for m in _DOI_RE.finditer(_INVISIBLE_RE.sub("", text or "")):
+    for m in _DOI_RE.finditer(_prep(text)):
         doi = _clean(m.group(1)).lower()
         if doi:
             seen.setdefault(doi, None)
