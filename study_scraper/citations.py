@@ -8,7 +8,7 @@ import re
 from typing import List
 
 _DOI_RE = re.compile(r"\b(10\.\d{4,9}/[^\s<>\"'\]}“”„‘’«»]+)", re.IGNORECASE)
-_URL_RE = re.compile(r"(?:https?://|(?<![\w./@-])www\.)[^\s<>\"'\]}“”„‘’«»]+", re.IGNORECASE)
+_URL_RE = re.compile(r"(?:https?://(?=\w)|(?<![\w./@-])www\.)[^\s<>\"'\]}“”„‘’«»]+", re.IGNORECASE)
 _TRAIL = ".,;:!?…"
 # Soft hyphens / zero-width chars are invisible PDF-extraction artefacts.
 _INVISIBLE_RE = re.compile("[\u00ad\u200b\u200c\u200d\u2060\ufeff]")
