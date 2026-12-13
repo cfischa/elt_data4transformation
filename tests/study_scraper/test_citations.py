@@ -181,3 +181,8 @@ def test_extract_urls_picks_up_schemeless_www_links():
         "https://www.destatis.de/studie",
     ]
     assert extract_urls("(www.bmas.de).") == ["https://www.bmas.de"]
+
+
+def test_extract_urls_ignores_hostless_scheme_fragments():
+    text = "wrapped https:// \nand http://, then https://,x but http://a.de/x ok"
+    assert extract_urls(text) == ["http://a.de/x"]
