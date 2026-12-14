@@ -186,3 +186,8 @@ def test_extract_urls_picks_up_schemeless_www_links():
 def test_extract_urls_ignores_hostless_scheme_fragments():
     text = "wrapped https:// \nand http://, then https://,x but http://a.de/x ok"
     assert extract_urls(text) == ["http://a.de/x"]
+
+
+def test_references_section_accepts_multilevel_numbered_headings():
+    for heading in ("5.2 Literatur", "5.2.1. Quellenverzeichnis", "10.3 References"):
+        assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x"
