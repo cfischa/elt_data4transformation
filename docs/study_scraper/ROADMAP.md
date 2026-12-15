@@ -12,6 +12,14 @@ installs/curation · **[done]** shipped.
 
 ## P1 — do these first (high value, clearly scoped, [now])
 
+Updated 2026-12-15: Studies **13,961** (2,290 with quantitative data, +343 vs 12-07).
+Source coverage still 7/8 (#65; `core`, `econstor`, `eurobarometer`, `govdata`,
+`leipzig_kbu`, `dortmund_bb` never run; `bmas` stale, #189). Attribution: 182 /
+41,666 claims (0.4%); last yield 2/40, backlog 383 (#196, #246). No maintainer
+reply since 07-04; defaults govern. Scouting skipped this run (every-4th-run
+cadence, next 2026-01-05). New proposal: widen developer scope to
+`config/topics/**` so #50 (new topics) is buildable.
+
 Updated 2026-12-07: Studies **13,618** (2,217 with quantitative data, +267 vs 11-30).
 Source coverage still 7/8 (#65; `core`, `econstor`, `eurobarometer`, `govdata`,
 `leipzig_kbu`, `dortmund_bb` never run; `bmas` stale, #189). Attribution: 180 /
