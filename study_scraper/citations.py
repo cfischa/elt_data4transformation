@@ -77,10 +77,11 @@ _REF_HEADING_RE = re.compile(
     r"quellen-?\s+und\s+literatur(?:verzeichnis)?|literatur-?\s+und\s+quellen(?:verzeichnis)?|"
     r"literatur(?:verzeichnis|angaben?|hinweise?|liste|nachweise?|empfehlung(?:en)?|(?:ü|ue)bersicht)?|"
     r"quellen(?:verzeichnis|angaben?|liste|nachweise?|hinweise?|(?:ü|ue)bersicht)?|"
+    r"(?:internet|online)-?\s*quellen(?:verzeichnis)?|"
     r"(?:zitierte|verwendete)\s+(?:literatur|quellen)(?:\s+und\s+(?:literatur|quellen))?|"
     r"weiterf(?:ü|ue)hrende\s+(?:literatur|quellen)|weitere\s+(?:literatur|quellen)|further\s+reading|"
     r"referenz(?:en|liste|verzeichnis)|references?(?:\s+(?:list|cited))?|works\s+cited|literature(?:\s+cited)?|sources(?:\s+cited)?|biblio(?:graph(?:y|ie)|grafie)"
-    r")\s*:?\s*$",
+    r")(?:\s*\((?:auswahl|auszug)\))?\s*:?\s*$",
     re.IGNORECASE | re.MULTILINE,
 )
 
