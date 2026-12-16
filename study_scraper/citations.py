@@ -73,7 +73,7 @@ def extract_urls(text: str) -> List[str]:
 
 
 _REF_HEADING_RE = re.compile(
-    r"^\s*(?:\d+(?:\.\d+)*\.?\s*)?(?:"
+    r"^\s*(?:(?:\d+(?:\.\d+)*|[IVX]+)\.?\s*)?(?:"
     r"quellen-?\s+und\s+literatur(?:verzeichnis)?|literatur-?\s+und\s+quellen(?:verzeichnis)?|"
     r"literatur(?:verzeichnis|angaben?|hinweise?|liste|nachweise?|empfehlung(?:en)?|(?:ü|ue)bersicht)?|"
     r"quellen(?:verzeichnis|angaben?|liste|nachweise?|hinweise?|(?:ü|ue)bersicht)?|"

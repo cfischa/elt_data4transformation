@@ -195,3 +195,12 @@ def test_extract_urls_ignores_hostless_scheme_fragments():
 def test_references_section_accepts_multilevel_numbered_headings():
     for heading in ("5.2 Literatur", "5.2.1. Quellenverzeichnis", "10.3 References"):
         assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x"
+
+
+def test_references_section_accepts_roman_numeral_headings():
+    for heading in ("VI. Literaturverzeichnis", "IV Quellen", "XII. References"):
+        assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x"
+
+
+def test_references_section_roman_prefix_needs_a_real_heading():
+    assert references_section("Text\nVI. Literaturstudie zeigt\nhttps://a.de/x") == ""
