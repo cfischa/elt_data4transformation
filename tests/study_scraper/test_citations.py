@@ -214,3 +214,9 @@ def test_references_section_accepts_internetquellen_and_auswahl_suffix():
 
 def test_references_section_auswahl_needs_a_real_heading():
     assert references_section("Text\nLiteratur (Auswahl) zeigt\nhttps://a.de/x") == ""
+
+
+def test_references_section_accepts_combined_angaben_headings():
+    for heading in ("Quellen- und Literaturangaben", "Literatur- und Quellenangaben",
+                    "8. Literatur und Quellennachweise", "Quellen und Literaturhinweise:"):
+        assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x"
