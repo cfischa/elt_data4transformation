@@ -230,3 +230,13 @@ def test_references_section_accepts_combined_weiterfuehrende_headings():
 
 def test_references_section_weiterfuehrende_needs_a_real_heading():
     assert references_section("Text\nQuellen und weiterführende Literatur zeigen\nhttps://a.de/x") == ""
+
+
+def test_references_section_accepts_combined_weitere_headings():
+    for heading in ("Literatur und weitere Quellen", "Quellen und weitere Literatur:",
+                    "10. Literatur und weitere Literatur"):
+        assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x"
+
+
+def test_references_section_weitere_needs_a_real_heading():
+    assert references_section("Text\nQuellen und weitere Literatur zeigen\nhttps://a.de/x") == ""
