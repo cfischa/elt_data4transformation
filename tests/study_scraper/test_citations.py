@@ -240,3 +240,13 @@ def test_references_section_accepts_combined_weitere_headings():
 
 def test_references_section_weitere_needs_a_real_heading():
     assert references_section("Text\nQuellen und weitere Literatur zeigen\nhttps://a.de/x") == ""
+
+
+def test_references_section_accepts_english_combined_headings():
+    for heading in ("Sources and References", "References and Further Reading:",
+                    "7. Literature and Sources"):
+        assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x"
+
+
+def test_references_section_english_combined_needs_a_real_heading():
+    assert references_section("Text\nSources and references show\nhttps://a.de/x") == ""
