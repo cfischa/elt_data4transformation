@@ -250,3 +250,14 @@ def test_references_section_accepts_english_combined_headings():
 
 def test_references_section_english_combined_needs_a_real_heading():
     assert references_section("Text\nSources and references show\nhttps://a.de/x") == ""
+
+
+def test_references_section_accepts_literatur_internetquellen_headings():
+    for heading in ("Literatur und Internetquellen", "Internetquellen und Literatur",
+                    "Literatur- und Internetquellen", "Internet- und Literaturquellen",
+                    "Literaturquellen", "4. Online-Quellen und Literatur"):
+        assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x"
+
+
+def test_references_section_literatur_internet_needs_a_real_heading():
+    assert references_section("Text\nLiteratur und Internetquellen zeigen\nhttps://a.de/x") == ""
