@@ -282,3 +282,13 @@ def test_references_section_accepts_referenzen_and_links_combos():
 
 def test_references_section_links_combos_need_a_real_heading():
     assert references_section("Text\nQuellen und Links zeigen\nhttps://a.de/x") == ""
+
+
+def test_references_section_accepts_anmerkungen_and_links_first_combos():
+    for heading in ("Links und Literatur", "Literatur und Anmerkungen", "Quellen und Anmerkungen:",
+                    "Anmerkungen und Literatur", "5. Anmerkungen und Quellen"):
+        assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x"
+
+
+def test_references_section_anmerkungen_combos_need_a_real_heading():
+    assert references_section("Text\nAnmerkungen und Literatur zeigen\nhttps://a.de/x") == ""
