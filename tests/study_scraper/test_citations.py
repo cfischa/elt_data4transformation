@@ -292,3 +292,13 @@ def test_references_section_accepts_anmerkungen_and_links_first_combos():
 
 def test_references_section_anmerkungen_combos_need_a_real_heading():
     assert references_section("Text\nAnmerkungen und Literatur zeigen\nhttps://a.de/x") == ""
+
+
+def test_references_section_accepts_notes_and_footnote_combos():
+    for heading in ("Notes and References", "Endnotes and Sources", "Fußnoten und Literatur",
+                    "Fussnoten und Quellen", "Literatur und Endnoten:", "7. Notes and Literature"):
+        assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x"
+
+
+def test_references_section_notes_combos_need_a_real_heading():
+    assert references_section("Text\nNotes and References are listed\nhttps://a.de/x") == ""
