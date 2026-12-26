@@ -302,3 +302,12 @@ def test_references_section_accepts_notes_and_footnote_combos():
 
 def test_references_section_notes_combos_need_a_real_heading():
     assert references_section("Text\nNotes and References are listed\nhttps://a.de/x") == ""
+
+
+def test_references_section_accepts_standalone_footnote_headings():
+    for heading in ("Fußnoten", "Fussnoten:", "Endnoten", "Footnotes", "Endnotes", "3. Fußnotenverzeichnis"):
+        assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x"
+
+
+def test_references_section_footnote_headings_need_a_real_heading():
+    assert references_section("Text\nFootnotes are listed below\nhttps://a.de/x") == ""
