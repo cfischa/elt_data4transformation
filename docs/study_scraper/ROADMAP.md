@@ -12,6 +12,14 @@ installs/curation · **[done]** shipped.
 
 ## P1 — do these first (high value, clearly scoped, [now])
 
+Updated 2026-12-28: Studies **14,551** (2,396 with quantitative data, +288 vs 12-21).
+Source coverage still 7/8 (#65; `core`, `econstor`, `eurobarometer`, `govdata`,
+`leipzig_kbu`, `dortmund_bb` never run; `bmas` 118 days stale, #189). Attribution:
+205 / 47,540 claims (0.4%); last yield 5/40, backlog 306 (#196, #246). No
+maintainer reply since 07-04; defaults govern. Scouted: PolitPro Forschungsdaten
+(politpro.eu, CSV poll aggregator, licence unstated, overlaps `dawum`) — parked
+until licence is confirmed; nothing else new (ALLBUS/Politbarometer gated).
+
 Updated 2026-12-21: Studies **14,263** (2,352 with quantitative data, +62 vs 12-15).
 Source coverage still 7/8 (#65; `core`, `econstor`, `eurobarometer`, `govdata`,
 `leipzig_kbu`, `dortmund_bb` never run; `bmas` 111 days stale, #189). Attribution:
