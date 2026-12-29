@@ -311,3 +311,13 @@ def test_references_section_accepts_standalone_footnote_headings():
 
 def test_references_section_footnote_headings_need_a_real_heading():
     assert references_section("Text\nFootnotes are listed below\nhttps://a.de/x") == ""
+
+
+def test_references_section_accepts_standalone_links_and_notes_headings():
+    for heading in ("Weblinks", "Links:", "Anmerkungen", "Notes", "4. Weblink"):
+        assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x"
+
+
+def test_references_section_links_and_notes_need_a_real_heading():
+    assert references_section("Text\nLinks are listed below\nhttps://a.de/x") == ""
+    assert references_section("Text\nNotes on method\nhttps://a.de/x") == ""
