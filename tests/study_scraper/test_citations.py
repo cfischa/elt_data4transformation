@@ -321,3 +321,12 @@ def test_references_section_accepts_standalone_links_and_notes_headings():
 def test_references_section_links_and_notes_need_a_real_heading():
     assert references_section("Text\nLinks are listed below\nhttps://a.de/x") == ""
     assert references_section("Text\nNotes on method\nhttps://a.de/x") == ""
+
+
+def test_references_section_accepts_external_links_headings():
+    for heading in ("Externe Links", "Weiterführende Links", "External links", "Web Links:", "Linkliste", "5. Linksammlung"):
+        assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x"
+
+
+def test_references_section_external_links_need_a_real_heading():
+    assert references_section("Text\nExternal links are broken\nhttps://a.de/x") == ""
