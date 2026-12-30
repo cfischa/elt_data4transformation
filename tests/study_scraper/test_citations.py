@@ -330,3 +330,12 @@ def test_references_section_accepts_external_links_headings():
 
 def test_references_section_external_links_need_a_real_heading():
     assert references_section("Text\nExternal links are broken\nhttps://a.de/x") == ""
+
+
+def test_references_section_accepts_selected_literature_headings():
+    for heading in ("Ausgewählte Literatur", "Ausgewaehlte Quellen", "Selected references", "Selected Bibliography:", "Auswahlbibliographie", "4. Selected literature"):
+        assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x"
+
+
+def test_references_section_selected_literature_needs_a_real_heading():
+    assert references_section("Text\nSelected references were reviewed\nhttps://a.de/x") == ""
