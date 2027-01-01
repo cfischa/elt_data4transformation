@@ -339,3 +339,12 @@ def test_references_section_accepts_selected_literature_headings():
 
 def test_references_section_selected_literature_needs_a_real_heading():
     assert references_section("Text\nSelected references were reviewed\nhttps://a.de/x") == ""
+
+
+def test_references_section_accepts_cited_works_and_list_headings():
+    for heading in ("Cited literature", "Cited works", "Cited sources", "Referenced works", "Source list", "Sources list", "Literature list", "Reference list", "Suggested reading", "Recommended reading", "Benutzte Literatur", "Benutzte Quellen"):
+        assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x", heading
+
+
+def test_references_section_cited_works_need_a_real_heading():
+    assert references_section("Text\nCited works were reviewed\nhttps://a.de/x") == ""
