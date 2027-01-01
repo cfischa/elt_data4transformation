@@ -348,3 +348,12 @@ def test_references_section_accepts_cited_works_and_list_headings():
 
 def test_references_section_cited_works_need_a_real_heading():
     assert references_section("Text\nCited works were reviewed\nhttps://a.de/x") == ""
+
+
+def test_references_section_accepts_reading_tip_headings():
+    for heading in ("Lesetipps", "Lesetipp", "Leseempfehlungen", "Leseempfehlung:", "Lektürehinweise", "Lektüreempfehlungen", "Lektuerehinweise", "7. Lesetipps"):
+        assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x", heading
+
+
+def test_references_section_reading_tips_need_a_real_heading():
+    assert references_section("Text\nLesetipps für Eltern sind hier\nhttps://a.de/x") == ""
