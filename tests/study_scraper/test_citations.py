@@ -357,3 +357,12 @@ def test_references_section_accepts_reading_tip_headings():
 
 def test_references_section_reading_tips_need_a_real_heading():
     assert references_section("Text\nLesetipps für Eltern sind hier\nhttps://a.de/x") == ""
+
+
+def test_references_section_accepts_additional_reading_headings():
+    for heading in ("Additional reading", "Additional sources", "Additional references", "Additional literature", "Further sources", "Further references", "Further literature:", "5. Additional Reading"):
+        assert references_section(f"Text\n{heading}\nhttps://a.de/x") == "https://a.de/x", heading
+
+
+def test_references_section_additional_reading_needs_a_real_heading():
+    assert references_section("Text\nFurther sources of income are listed\nhttps://a.de/x") == ""

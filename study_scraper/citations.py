@@ -92,6 +92,7 @@ _REF_HEADING_RE = re.compile(
     r"(?:(?:externe|weiterf(?:ü|ue)hrende)\s+links?|(?:web|external)\s+links?|link(?:liste|sammlung))|"
     r"(?:ausgew(?:ä|ae)hlte|selected)\s+(?:literatur|quellen|references|literature|sources|bibliography|bibliografie)|auswahlbibliograph?ie|"
     r"(?:cited|referenced)\s+(?:literature|works|sources|references)|(?:source|literature|reference)s?\s+list|(?:suggested|recommended)\s+(?:reading|literature)|benutzte\s+(?:literatur|quellen)|"
+    r"(?:additional\s+(?:reading|sources|references|literature)|further\s+(?:sources|references|literature))|"
     r"lesetipps?|leseempfehlung(?:en)?|lekt(?:ü|ue)re(?:hinweise|empfehlung(?:en)?|tipps?)|"
     r"referenz(?:en|liste|verzeichnis)|references?(?:\s+(?:list|cited))?|works\s+cited|literature(?:\s+cited)?|sources(?:\s+cited)?|biblio(?:graph(?:y|ie)|grafie)"
     r")(?:\s*\((?:auswahl|auszug)\))?\s*:?\s*$",
